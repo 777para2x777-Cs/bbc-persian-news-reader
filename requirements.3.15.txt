@@ -1,0 +1,14 @@
+pip
+rich
+ollama
+streamlit
+python-dotenv
+
+pandas
+requests
+yfinance
+
+beautifulsoup4
+edge-tts
+onnxruntime
+numpy
