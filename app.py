@@ -9,10 +9,10 @@ TTS engines:
       (اِعراب: کسرهٔ اضافه، فتحه، ضمه، تشدید) so words are pronounced correctly
 
 Run:
-    streamlit run ./simple_05.py
+    streamlit run ./app.py
 
 Requirements:
-    - Ollama running with at least one chat model (same as simple_04.py);
+    - Ollama running with at least one chat model (same as translator.py);
       gemma4:26b gave the best results in tests (summaries and diacritics)
     - Internet access (BBC RSS feeds and articles, and the edge-tts voice service if Edge is selected)
     - pip install edge-tts onnxruntime numpy beautifulsoup4 requests
@@ -59,7 +59,7 @@ from dt_lm import (
 from dt_ollama import chat
 from dt_utility import format_seconds
 
-from simple_04 import (
+from translator import (
     ZWNJ,
     TONES,
     CUSTOM_CSS,

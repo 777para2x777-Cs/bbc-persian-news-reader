@@ -16,7 +16,7 @@
 
 ## ✨ امکانات
 
-### 📰 خبرخوان BBC (`simple_05.py`)
+### 📰 خبرخوان BBC (`app.py`)
 - **دریافت اخبار** از ۷ بخش BBC (Top Stories، World، UK، Business، Technology، Science، Health) و **متن کامل هر خبر** (نه فقط تیتر).
 - **سه نوع خروجی:**
   | حالت | توضیح | سرعت |
@@ -30,7 +30,7 @@
   - **Edge (آنلاین):** صداهای عصبی مایکروسافت (دلارا، فرید)، به‌همراه **اعراب‌گذاری خودکار** با مدل زبانی برای تلفظ درست.
 - **پخش بخش‌به‌بخش:** متن‌های بلند در چند بخش صوتی ساخته می‌شوند؛ بخش اول بلافاصله پخش می‌شود و بقیه خودکار پشت سر هم.
 
-### 🌐 مترجم انگلیسی به فارسی (`simple_04.py`)
+### 🌐 مترجم انگلیسی به فارسی (`translator.py`)
 - ترجمهٔ متن‌های چندخطی با حفظ قالب‌بندی (Markdown، کد، لینک، جدول).
 - انتخاب مدل از میان مدل‌های نصب‌شده در Ollama، انتخاب لحن، تاریخچهٔ ترجمه‌ها و نسخهٔ متنی برای کپی.
 - مقاوم در برابر «دستور دادن» در متن ورودی (prompt injection): ورودی همیشه فقط ترجمه می‌شود.
@@ -82,8 +82,8 @@ python -m pip install -r requirements.3.15.txt
 ollama pull gemma4:26b
 
 # 5. Run
-streamlit run ./simple_05.py      # BBC news reader (http://localhost:8501)
-streamlit run ./simple_04.py      # English -> Persian translator
+streamlit run ./app.py            # BBC news reader (http://localhost:8501)
+streamlit run ./translator.py     # English -> Persian translator
 ```
 
 <div dir="rtl">
@@ -120,13 +120,12 @@ streamlit run ./simple_04.py      # English -> Persian translator
 
 | فایل | توضیح |
 |---|---|
-| `simple_05.py` | **خبرخوان BBC**: دریافت خبر، خلاصه/ترجمه، اعراب‌گذاری، صدا، رابط کاربری |
+| `app.py` | **خبرخوان BBC**: دریافت خبر، خلاصه/ترجمه، اعراب‌گذاری، صدا، رابط کاربری |
 | `tiny_ava.py` | پیاده‌سازی پایتونی موتور صوتی آفلاین tiny-ava (تبدیل عدد به حروف، G2P عصبی، مدل صوتی ONNX، پردازش موازی) |
 | `tiny_ava_models/` | فایل‌های مدل tiny-ava و توضیح مجوزها (`NOTICE.md`) |
-| `simple_04.py` | **مترجم انگلیسی به فارسی** با قواعد آیین نگارش (پرامپت و پاک‌سازی خروجی آن در `simple_05.py` هم استفاده می‌شود) |
+| `translator.py` | **مترجم انگلیسی به فارسی** با قواعد آیین نگارش؛ پرامپت، پاک‌سازی خروجی و اتصال به Ollama آن در `app.py` هم استفاده می‌شود (به‌تنهایی هم اجرا می‌شود) |
 | `dt_ollama.py` | تابع `chat` برای Ollama (با سقف طول پاسخ و زمان انتظار) |
 | `dt_lm.py` / `dt_utility.py` | ثابت‌ها و ابزارهای کمکی |
-| `simple_01.py` … `simple_03.py` | تمرین‌های آموزشی: چت‌بات ساده و دیکشنری انگلیسی به فارسی |
 | `streamlit_app.py` | مثال‌های آموزشی Streamlit (همه کامنت‌شده) |
 
 ## 🔬 نکته‌های فنی
@@ -146,7 +145,7 @@ streamlit run ./simple_04.py      # English -> Persian translator
 
 ## 🙏 منابع و مجوزها
 
-- **پایهٔ پروژه:** ساختار اولیه و ماژول‌های `dt_*.py` و تمرین‌های `simple_01` تا `simple_03` از دورهٔ آموزشی Streamlit و Ollama استاد **داریوش تصدیقی** ([github.com/dariush-tasdighi](https://github.com/dariush-tasdighi)) است.
+- **پایهٔ پروژه:** ساختار اولیه و ماژول‌های `dt_*.py` از دورهٔ آموزشی Streamlit و Ollama استاد **داریوش تصدیقی** ([github.com/dariush-tasdighi](https://github.com/dariush-tasdighi)) است.
 - **tiny-ava:** Powered by tiny-ava (Mehdi Allahyari / OncillaAI) — [huggingface.co/mehdi-hf/tiny-ava](https://huggingface.co/mehdi-hf/tiny-ava). وزن‌های مدل: CC BY 4.0، کد: Apache-2.0، G2P فارسی (persian-g2p-tiny): MIT. جزئیات در [`tiny_ava_models/NOTICE.md`](tiny_ava_models/NOTICE.md).
 - **اخبار:** محتوای خبرها متعلق به BBC است و از طریق [RSS عمومی BBC](https://www.bbc.co.uk/usingthebbc/terms-of-use/) دریافت می‌شود؛ این پروژه برای استفادهٔ شخصی و آموزشی است.
 - **Edge TTS:** از طریق پکیج [`edge-tts`](https://github.com/rany2/edge-tts) (سرویس آنلاین مایکروسافت).

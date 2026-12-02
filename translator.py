@@ -3,7 +3,7 @@ Translator - A professional English to Persian (Farsi) translator chatbot
 (Streamlit + Ollama).
 
 Run:
-    streamlit run ./simple_04.py
+    streamlit run ./translator.py
 """
 
 import os
@@ -516,6 +516,6 @@ def main() -> None:
 
 
 # Streamlit runs this file as "__main__"; the guard lets other pages
-# (e.g. simple_05.py) import the translation logic without running this UI.
+# (e.g. app.py) import the translation logic without running this UI.
 if __name__ == "__main__":
     main()
